@@ -1,0 +1,10 @@
+# Python bytecode
+__pycache__/
+*.py[co]
+
+# Local Python environments
+.venv/
+venv/
+
+# Local VS Code environment settings
+/.vscode/settings.json
