@@ -23,7 +23,9 @@ def main():
     print("float32 logits = [18, 0], target class = 0, margin = 18")
 
     for label, loss in (("Standard", standard_loss), ("Corrected", corrected_loss)):
-        gradient = jax.grad(loss)(logits)
+        # gradient = jax.grad(loss)(logits)
+        gradient_function = jax.grad(loss) # create derivative
+        gradient = gradient_function(logits) # calculate gradient
         print(
             f"{label:9} target={gradient[0]:+.9e}  "
             f"other={gradient[1]:+.9e}  sum={gradient.sum():+.9e}"
