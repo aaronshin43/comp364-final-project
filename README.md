@@ -9,3 +9,25 @@ My first coding milestone is to implement standard and corrected hard-target cro
 For the extension, I will use teacher logits `[2, 1, 0]` as the source of the target probabilities and student logits `[2, 1 + δ, 0]` as the prediction. A shared offset leaves both softmax distributions unchanged in exact arithmetic. For example, adding 65,536 to every logit can cause a difference of $2^{-10}$ to disappear when the logits are rounded to float32. I will test whether centering preserves the difference.
 
 I will vary the offset and the size of the difference, then run both the standard and corrected losses on centered and uncentered inputs. The difference remaining after conversion measures the effect of centering. Comparing the gradients against float64 references computed from the original and rounded logits shows how much error comes from input rounding and how much comes from the loss calculation.
+
+## FP2
+
+### Coding milestone achieved
+
+I completed the coding milestone in FP1 by implementing standard and corrected hard-target cross-entropy in JAX and reproducing Figure 1(a) in float32. I also implemented the soft-target comparison for Figure 1(b) and ran the centering extension. All three experiments generate figures and CSV files from the saved scripts.
+
+### Experiments and preliminary results
+
+- **Figure 1(a).** I swept 901 logit margins from 0 to 45. The standard target gradient first rounded to zero at the sampled margin $m=16.65$. The corrected gradient remained nonzero throughout the sweep. [Experiment notes](notes/figure1a.md)
+- **Figure 1(b).** I reduced the difference between teacher and student logits. In the CPU run, the standard gradient norm plateaued near $2.97\times10^{-9}$, while the corrected gradient followed the float64 reference and returned exactly zero when the logits matched. [Experiment notes](notes/figure1b.md)
+- **Centering extension.** I tested 252 combinations of offset, perturbation, cast strategy, and loss. At an offset of 65,536, subtracting the offset before conversion increased the number of retained logit differences from 4 to 20 out of 21. For the centered difference $\delta=2^{-23}$, the relative gradient error was 158% with the standard loss and $4.50\times10^{-8}$ with the corrected loss. [Experiment notes](notes/centering_experiment.md)
+
+### Additional planned experiments
+
+The FP1 experiment plan is complete. Before finalizing the report, I will rerun the centering cases at $\delta=2^{-23}$ and $2^{-24}$ and check the stored float32 logits and gradients against the float64 reference.
+
+### Report and presentation timeline
+
+1. In the first work session after FP2, finish the boundary check and draft the Methods and Results sections using the experiment notes and figures.
+2. In the next work session, complete the written report, including the conclusions, bibliography, and team contributions, and cross-check the reported values against the CSV files.
+3. Before the final exam slot, finish the presentation or poster and rehearse how to explain the two numerical failures and the centering result.
