@@ -10,7 +10,8 @@ from pathlib import Path
 import jax
 import jax.numpy as jnp
 import numpy as np
-from matplotlib.figure import Figure
+
+from report_figures import plot_gradient_norms
 
 
 def standard_loss(student_logits, teacher_logits):
@@ -64,58 +65,6 @@ def float64_reference(teacher_logits, perturbations, perturbed_index=-1):
         return np.asarray(scale[:, None] * direction)
 
 
-def plot_gradient_norms(gaps, standard, corrected, reference):
-    """Plot gradient norms against the size of the nonzero logit perturbations."""
-    figure = Figure(figsize=(8.2, 5.0), layout="constrained")
-    axes = figure.subplots()
-
-    positive_gaps = gaps > 0
-    x = gaps[positive_gaps]
-    standard_curve = standard[positive_gaps]
-    axes.loglog(
-        x,
-        np.where(standard_curve > 0, standard_curve, np.nan),
-        label="Standard cross-entropy",
-        color="#B74C00",
-        linestyle="--",
-        linewidth=1.7,
-        marker="o",
-        markersize=4,
-        markerfacecolor="white",
-        markevery=12,
-        zorder=5,
-    )
-    axes.loglog(
-        x,
-        corrected[positive_gaps],
-        label="Corrected cross-entropy",
-        color="#17689C",
-        linewidth=2.4,
-        zorder=3,
-    )
-    axes.loglog(
-        x,
-        reference[positive_gaps],
-        label="Float64 reference",
-        color="#303943",
-        linestyle="None",
-        marker="x",
-        markersize=5,
-        markevery=(6, 12),
-        zorder=4,
-    )
-    axes.set(
-        xlabel=r"Student–teacher logit distance $\|z_S-z_T\|_2$",
-        ylabel=r"Student gradient magnitude $\|\nabla_{z_S}L\|_2$",
-    )
-    axes.set_title("Softmax cancellation in float32", loc="left", fontweight="bold")
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.set_axisbelow(True)
-    axes.grid(which="major", color="#DDE3E8", linewidth=0.7)
-    axes.legend(loc="lower right", frameon=False)
-    return figure
-
-
 def main():
     teacher = jnp.array([2.0, 1.0, 0.0], dtype=jnp.float32)
     # Place the perturbation on the zero logit so it survives input rounding.
@@ -155,7 +104,7 @@ def main():
     )
     figure = plot_gradient_norms(gaps, standard_norms, corrected_norms, reference_norms)
     plot_path = output.with_suffix(".png")
-    figure.savefig(plot_path, dpi=220)
+    figure.savefig(plot_path, dpi=320)
     print(f"Exact match: standard norm = {standard_norms[0]:.4e}, "
           f"corrected norm = {corrected_norms[0]:.4e}")
     print(f"Saved {csv_path}")
