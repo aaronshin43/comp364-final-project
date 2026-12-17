@@ -1,5 +1,7 @@
 # Numerical Stability of Softmax and Cross-Entropy
 
+[Report (PDF)](output/pdf/report.pdf) · [Report (Markdown)](report.md) · [Reproduce the figures](#reproducing-the-report-figures)
+
 ## FP1
 
 This project will reproduce the two numerical failures in Figure 1 of Barron, Gnanapragasam, and Tschannen's [*A Fix for Softmax and Cross-Entropy*](https://arxiv.org/abs/2610.31642v3). Figure 1(a) shows Softmax Collapse, where the standard cross-entropy gradient for the correct class rounds to zero as its logit becomes dominant. Figure 1(b) shows Softmax Cancellation, where the standard gradient loses accuracy as student logits approach teacher logits.
@@ -31,3 +33,18 @@ The FP1 experiment plan is complete. Before finalizing the report, I will rerun 
 1. In the first work session after FP2, finish the boundary check and draft the Methods and Results sections using the experiment notes and figures.
 2. In the next work session, complete the written report, including the conclusions, bibliography, and team contributions, and cross-check the reported values against the CSV files.
 3. Before the final exam slot, finish the presentation or poster and rehearse how to explain the two numerical failures and the centering result.
+
+## Reproducing the report figures
+
+Run the following commands from the repository root in a Python 3.12 environment. The reported results used Python 3.12.10 and JAX on CPU.
+
+```sh
+python -m pip install jax==0.12.1 numpy==2.5.5 matplotlib==3.11.2
+python figure1a_m18.py
+python figure1a.py
+python figure1b.py
+python centering_experiment.py
+python report_figures.py
+```
+
+The first script prints both gradient components at a margin of 18. The next three regenerate the CSV files and individual plots. To redraw both figures in [the report](report.md) from the saved CSV files, run only `python report_figures.py`. Figure 1 combines the two reproductions in `softmax_reproduction.png`. Figure 2 aligns input retention and gradient error on a shared horizontal axis in `figure2_combined.png` and `figure2_combined.svg`.

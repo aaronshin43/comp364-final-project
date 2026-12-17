@@ -16,6 +16,33 @@ Let $p=\operatorname{softmax}(z_T)$ and $q=\operatorname{softmax}(z_S)$. The sof
 
 The corrected calculation starts with $\Delta=z_S-z_T$. Equation (9) centers $\Delta$ under $p$ and computes the log probability ratio $s_i=\ln(q_i/p_i)$ using log1p. It evaluates the small difference as $p_i\operatorname{expm1}(s_i)$, where expm1 accurately evaluates $e^{s_i}-1$ near zero. The implementation supplies this corrected gradient, with the paper's zero-sum adjustment, via JAX stop_gradient. The float64 reference uses the exact formula for changing one logit, also evaluated with expm1. [Paper equation (9)](https://arxiv.org/html/2610.31642v3#S3)
 
+## Deriving the float64 reference
+
+Changing only logit $j$ by $\delta$ multiplies its exponential by $e^\delta$. Let $S$ be the teacher's sum of exponentials and let $p$ be the teacher probabilities. The student's sum becomes
+
+$$
+S'=S+e^{z_{T,j}}(e^\delta-1)=S(1+a),\qquad
+a=p_j\operatorname{expm1}(\delta).
+$$
+
+For $i\ne j$, the numerator stays the same, so $q_i=p_i/(1+a)$. For the changed class, $q_j=(p_j+a)/(1+a)$. Subtracting the teacher probabilities algebraically gives
+
+$$
+q_i-p_i=
+\begin{cases}
+-a p_i/(1+a) & i\ne j,\\
+a(1-p_j)/(1+a) & i=j.
+\end{cases}
+$$
+
+Writing $\mathbf{e}_j$ for the vector with a 1 at index $j$ and zeros elsewhere gives the formula used in [the reference implementation](../figure1b.py#L57).
+
+$$
+g_{\mathrm{ref}}=\frac{a}{1+a}(\mathbf{e}_j-p).
+$$
+
+This form avoids subtracting two separately rounded probability vectors. Figure 1(b) uses the actual change in the third coordinate after float32 conversion. The [centering experiment](centering_experiment.md) applies the same formula to the second coordinate, once with the intended change and once with the retained change. In each case the teacher probabilities and the reference gradient are evaluated in float64.
+
 ## Observed results
 
 | Logit distance | Standard gradient norm | Corrected gradient norm | Float64 reference norm |

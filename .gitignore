@@ -8,3 +8,9 @@ venv/
 
 # Local VS Code environment settings
 /.vscode/settings.json
+
+# Local figure previews and earlier report layouts
+/centering_experiment.png
+/output/preview/
+/output/pdf/report_single_column.pdf
+/output/pdf/report_two_column.pdf

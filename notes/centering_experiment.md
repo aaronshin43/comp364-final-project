@@ -37,6 +37,6 @@ After centering, the second teacher logit was 1 for each offset. The smallest te
 
 At $c=65536$ and $\delta=2^{-23}$, the direct cast erased the input difference. Centering retained the full difference. With this retained input, the relative total gradient error was $1.58$ (158%) for the standard loss and $4.50\times10^{-8}$ for the corrected loss. Across all cases with intact inputs, the corrected loss's maximum relative error was $1.24\times10^{-7}$. When the cast made teacher and student identical, the corrected gradient was zero and its relative total error was 1.
 
-The retention figure shows all offset conditions, with the identical centered rows represented by one row. The gradient error figure shows the four loss and cast combinations at $c=65536$. The CSV records all 252 combinations.
+[Figure 2](../figure2_combined.png) aligns both panels by the intended change in the second logit. Panel (a) shows all offset conditions, with the identical centered rows represented by one row. Panel (b) shows the four loss and cast combinations at $c=65536$. The CSV records all 252 combinations.
 
 [Experiment code](../centering_experiment.py) · [Results CSV](../centering_experiment.csv) · [Retention figure](../centering_experiment_retention.png) · [Gradient error figure](../centering_experiment_gradient_error.png)
