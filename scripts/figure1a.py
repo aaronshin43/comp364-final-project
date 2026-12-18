@@ -6,13 +6,12 @@ https://arxiv.org/abs/2610.31642v3
 """
 
 import csv
-from pathlib import Path
 
 import jax
 import jax.numpy as jnp
 
 from figure1a_m18 import corrected_loss, standard_loss
-from report_figures import plot_gradients
+from report_figures import DATA_DIR, FIGURES_DIR, plot_gradients, prepare_output_dirs
 
 
 def target_gradients(loss, logits):
@@ -54,7 +53,8 @@ def main():
     standard = target_gradients(standard_loss, logits)
     corrected = target_gradients(corrected_loss, logits)
 
-    csv_path = Path(__file__).with_suffix(".csv")
+    prepare_output_dirs()
+    csv_path = DATA_DIR / "figure1a.csv"
     write_gradient_csv(csv_path, margins, standard, corrected)
     print(f"Saved {csv_path}")
 
@@ -64,7 +64,7 @@ def main():
         print(f"First standard zero at m = {first_zero:.2f}")
 
     figure = plot_gradients(margins, jnp.abs(standard), jnp.abs(corrected), first_zero)
-    plot_path = Path(__file__).with_suffix(".png")
+    plot_path = FIGURES_DIR / "figure1a.png"
     figure.savefig(plot_path, dpi=320)
     print(f"Saved {plot_path}")
 

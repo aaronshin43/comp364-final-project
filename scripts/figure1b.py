@@ -5,13 +5,11 @@ soft-target loss and gradient from Sections 2 and 3 of Barron et al.
 https://arxiv.org/abs/2610.31642v3
 """
 
-from pathlib import Path
-
 import jax
 import jax.numpy as jnp
 import numpy as np
 
-from report_figures import plot_gradient_norms
+from report_figures import DATA_DIR, FIGURES_DIR, plot_gradient_norms, prepare_output_dirs
 
 
 def standard_loss(student_logits, teacher_logits):
@@ -88,8 +86,8 @@ def main():
     standard_errors = np.linalg.norm(standard - reference, axis=1)
     corrected_errors = np.linalg.norm(corrected - reference, axis=1)
 
-    output = Path(__file__)
-    csv_path = output.with_suffix(".csv")
+    prepare_output_dirs()
+    csv_path = DATA_DIR / "figure1b.csv"
     np.savetxt(
         csv_path,
         np.column_stack(
@@ -103,7 +101,7 @@ def main():
         comments="",
     )
     figure = plot_gradient_norms(gaps, standard_norms, corrected_norms, reference_norms)
-    plot_path = output.with_suffix(".png")
+    plot_path = FIGURES_DIR / "figure1b.png"
     figure.savefig(plot_path, dpi=320)
     print(f"Exact match: standard norm = {standard_norms[0]:.4e}, "
           f"corrected norm = {corrected_norms[0]:.4e}")

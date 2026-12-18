@@ -6,14 +6,19 @@ Barron et al., https://arxiv.org/abs/2610.31642v3.
 """
 
 import csv
-from pathlib import Path
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 
 from figure1b import corrected_loss, float64_reference, standard_loss
-from report_figures import plot_gradient_errors, plot_retention
+from report_figures import (
+    DATA_DIR,
+    FIGURES_DIR,
+    plot_gradient_errors,
+    plot_retention,
+    prepare_output_dirs,
+)
 
 
 OFFSETS = (0, 2**8, 2**16)
@@ -80,8 +85,8 @@ def run_experiment():
 
 def main():
     records = run_experiment()
-    base = Path(__file__)
-    csv_path = base.with_suffix(".csv")
+    prepare_output_dirs()
+    csv_path = DATA_DIR / "centering_experiment.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as output:
         writer = csv.DictWriter(output, fieldnames=list(records[0]))
         writer.writeheader()
@@ -89,7 +94,7 @@ def main():
 
     print(f"Saved {len(records)} rows to {csv_path}")
     for name, plot in (("retention", plot_retention), ("gradient_error", plot_gradient_errors)):
-        plot_path = base.with_name(f"{base.stem}_{name}.png")
+        plot_path = FIGURES_DIR / f"centering_experiment_{name}.png"
         plot(records).savefig(plot_path, dpi=320)
         print(f"Saved {plot_path}")
 

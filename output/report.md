@@ -61,7 +61,7 @@ Adding the same amount to both logits leaves the loss unchanged, so the two deri
 
 <a name="fig-1"></a>
 
-![Two panels showing where the standard target gradient vanishes and where the standard student gradient stops shrinking.](softmax_reproduction.png)
+![Two panels showing where the standard target gradient vanishes and where the standard student gradient stops shrinking.](../figures/softmax_reproduction.png)
 
 *Figure 1. Reproduction of the two float32 failure modes in Barron et al. (2026). (a) The dotted line marks the first sampled zero. (b) The corrected gradient follows the float64 reference as the logit distance decreases. Zero values are omitted from the logarithmic axes.*
 
@@ -135,7 +135,7 @@ At $\delta=2^{-23}$, centering preserved the entire perturbation, yet the two so
 
 <a name="fig-2"></a>
 
-![Input retention and gradient error on a shared axis. At offset 65,536, direct conversion loses the change at 2⁻⁸, while centering preserves changes through 2⁻²³.](figure2_combined.png)
+![Input retention and gradient error on a shared axis. At offset 65,536, direct conversion loses the change at 2⁻⁸, while centering preserves changes through 2⁻²³.](../figures/figure2_combined.png)
 
 *Figure 2. Effect of centering before float32 conversion. Each column represents the same change in both panels, decreasing from left to right. (a) The centered results were identical at all three offsets. (b) At $c=65{,}536$, dashed lines show direct conversion and solid lines show centering. The shaded regions mark where one or both strategies lost the change. The labels give the two centered errors at $\delta=2^{-23}$.*
 

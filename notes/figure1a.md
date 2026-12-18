@@ -39,4 +39,4 @@ In float32, the spacing immediately above 1 is $2^{-23}$. When $e^{-m}$ falls be
 
 The standard target gradient first reached zero at the sampled margin $m=16.65$. The corrected gradient remained nonzero at every sampled margin and had magnitude $2.8625\times10^{-20}$ at $m=45$. At $m=18$, the corrected gradient sum is zero, as expected because adding the same constant to both logits leaves the loss unchanged.
 
-[Two-class example](../figure1a_m18.py) · [Sweep and plotting code](../figure1a.py) · [Gradient CSV](../figure1a.csv) · [Generated figure](../figure1a.png)
+[Two-class example](../scripts/figure1a_m18.py) · [Sweep and plotting code](../scripts/figure1a.py) · [Gradient CSV](../data/figure1a.csv) · [Generated figure](../figures/figure1a.png)

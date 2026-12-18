@@ -1,10 +1,12 @@
 # Numerical Stability of Softmax and Cross-Entropy
 
-[Interactive poster (HTML)](poster-academic.html) · [Report (PDF)](output/pdf/report.pdf) · [Report (Markdown)](report.md) · [Reproduce the figures](#reproducing-the-report-figures)
+[Interactive poster (HTML)](output/poster.html) · [Report (PDF)](output/pdf/report.pdf) · [Report (Markdown)](output/report.md) · [Reproduce the figures](#reproducing-the-report-figures)
+
+The [experiment scripts](scripts/) generate [CSV data](data/) and [figures](figures/). The [experiment notes](notes/) explain the methods and link each result to its code and data.
 
 ## Viewing the poster
 
-Download `poster-academic.html` and open it in a browser. The poster includes the data and fonts, so it works offline. Choose an offset with the **c** buttons, then click the graph or use **←** and **→** to compare input rounding and gradient calculation errors at different logit gaps. Press **F** for full screen and **R** to reset.
+Download [the poster](output/poster.html) and open it in a browser. The poster includes the data and fonts, so it works offline. Choose an offset with the **c** buttons, then click the graph or use **←** and **→** to compare input rounding and gradient calculation errors at different logit gaps. Press **F** for full screen and **R** to reset.
 
 ## FP1
 
@@ -44,11 +46,11 @@ Run the following commands from the repository root in a Python 3.12 environment
 
 ```sh
 python -m pip install jax==0.12.1 numpy==2.5.5 matplotlib==3.11.2
-python figure1a_m18.py
-python figure1a.py
-python figure1b.py
-python centering_experiment.py
-python report_figures.py
+python scripts/figure1a_m18.py
+python scripts/figure1a.py
+python scripts/figure1b.py
+python scripts/centering_experiment.py
+python scripts/report_figures.py
 ```
 
-The first script prints both gradient components at a margin of 18. The next three regenerate the CSV files and individual plots. To redraw both figures in [the report](report.md) from the saved CSV files, run only `python report_figures.py`. Figure 1 combines the two reproductions in `softmax_reproduction.png`. Figure 2 aligns input retention and gradient error on a shared horizontal axis in `figure2_combined.png` and `figure2_combined.svg`.
+The first script prints both gradient components at a margin of 18. The next three regenerate the CSV files in `data/` and individual plots in `figures/`. To redraw both figures in [the report](output/report.md) from the saved CSV files, run only `python scripts/report_figures.py`. [Figure 1](figures/softmax_reproduction.png) combines the two reproductions. [Figure 2](figures/figure2_combined.png) aligns input retention and gradient error on a shared horizontal axis and is also available as an [SVG](figures/figure2_combined.svg).

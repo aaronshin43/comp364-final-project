@@ -35,7 +35,7 @@ a(1-p_j)/(1+a) & i=j.
 \end{cases}
 $$
 
-Writing $\mathbf{e}_j$ for the vector with a 1 at index $j$ and zeros elsewhere gives the formula used in [the reference implementation](../figure1b.py#L57).
+Writing $\mathbf{e}_j$ for the vector with a 1 at index $j$ and zeros elsewhere gives the formula used in [the reference implementation](../scripts/figure1b.py#L55-L63).
 
 $$
 g_{\mathrm{ref}}=\frac{a}{1+a}(\mathbf{e}_j-p).
@@ -52,4 +52,4 @@ This form avoids subtracting two separately rounded probability vectors. Figure 
 
 The standard norm plateaued near $2.97\times10^{-9}$ for the smallest tested distances in this CPU/JIT run. The corrected gradient continued to shrink with the input distance. Across the positive distances, its maximum relative L2 error against the float64 gradient vector was $1.89\times10^{-7}$. The measured standard residual is specific to the execution configuration.
 
-[Experiment code](../figure1b.py) · [Gradient CSV](../figure1b.csv) · [Generated figure](../figure1b.png)
+[Experiment code](../scripts/figure1b.py) · [Gradient CSV](../data/figure1b.csv) · [Generated figure](../figures/figure1b.png)

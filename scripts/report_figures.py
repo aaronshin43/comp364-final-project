@@ -14,7 +14,17 @@ from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data"
+FIGURES_DIR = ROOT / "figures"
+
+
+def prepare_output_dirs():
+    """Allow the experiments to run even if generated outputs were removed."""
+    DATA_DIR.mkdir(exist_ok=True)
+    FIGURES_DIR.mkdir(exist_ok=True)
+
+
 STANDARD = "#C44B06"
 CORRECTED = "#1559B2"
 INK = "#182738"
@@ -113,8 +123,8 @@ def plot_gradient_norms(gaps, standard, corrected, reference):
 
 @mpl.rc_context(STYLE)
 def plot_reproduction():
-    a = np.genfromtxt(ROOT / "figure1a.csv", delimiter=",", names=True)
-    b = np.genfromtxt(ROOT / "figure1b.csv", delimiter=",", names=True)
+    a = np.genfromtxt(DATA_DIR / "figure1a.csv", delimiter=",", names=True)
+    b = np.genfromtxt(DATA_DIR / "figure1b.csv", delimiter=",", names=True)
     fig = Figure(figsize=(7.7, 2.95), layout="constrained")
     left, right = fig.subplots(1, 2)
     zeros = a["margin"][a["standard_target_gradient"] == 0]
@@ -310,10 +320,11 @@ def plot_centering(records):
 
 
 if __name__ == "__main__":
-    with (ROOT / "centering_experiment.csv").open(encoding="utf-8", newline="") as source:
+    with (DATA_DIR / "centering_experiment.csv").open(encoding="utf-8", newline="") as source:
         records = list(csv.DictReader(source))
-    plot_reproduction().savefig(ROOT / "softmax_reproduction.png", dpi=320)
+    FIGURES_DIR.mkdir(exist_ok=True)
+    plot_reproduction().savefig(FIGURES_DIR / "softmax_reproduction.png", dpi=320)
     with mpl.rc_context({"svg.hashsalt": "comp364", "svg.fonttype": "path"}):
         figure = plot_centering(records)
-        figure.savefig(ROOT / "figure2_combined.png", dpi=340)
-        figure.savefig(ROOT / "figure2_combined.svg", metadata={"Date": None})
+        figure.savefig(FIGURES_DIR / "figure2_combined.png", dpi=340)
+        figure.savefig(FIGURES_DIR / "figure2_combined.svg", metadata={"Date": None})
