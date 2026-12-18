@@ -174,14 +174,14 @@ Oracle. (n.d.). *IEEE arithmetic*. Numerical Computation Guide, Chapter 2. [Orac
 
 ## 7 Contributions of Team Members
 
-**Student contributor** Aaron Shin
+I completed this project individually with assistance from OpenAI Codex. The table summarizes how I spent my 11 hours and how Codex assisted with each task.
 
-| Task | Student contribution | AI assistance (OpenAI Codex) | Student hours |
+| Task | Student contribution (Aaron Shin) | AI assistance (OpenAI Codex) | Hours |
 | --- | --- | --- | ---: |
-| Project planning and paper study | Selected the paper and the two panels to reproduce. Worked through the loss formulas and how float32 rounding changes the gradients. | Helped interpret the paper and proposed the centering extension. | |
-| [Figure 1(a)](#fig-1) reproduction | Split the automatic differentiation example into two steps and specified which gradient values and plot details to retain. | Implemented the loss comparison and margin sweep, exported the data, and generated and checked the plot. | |
-| [Figure 1(b)](#fig-1) reproduction | Examined how the teacher–student logit gap relates to the gradient norm and how this failure differs from Softmax Collapse. | Implemented the soft-target comparison and float64 reference, ran the sweep, and generated and checked the plot. | |
-| Centering experiment | Chose the extension and specified how to present the retention and gradient-error results. Worked through why the float32 conversion order affects both losses. | Implemented and ran the comparison across offsets and perturbations, verified the reported errors, and exported the data and figures. | |
-| Project documentation and written report | Set the scope of the progress updates and selected the experiment details and results to cover in the report. | Drafted the README updates, experiment notes, and report sections in English using the verified results. | |
-| Presentation or poster (planned) | Prepare the materials and rehearse the explanation of the main findings. | | |
-| **Total** | | | |
+| Planning and paper study | Chose the paper after studying softmax and cross-entropy in class. Examined both failure modes and their corrections. | Explained the derivations and suggested centering before float32 conversion as an extension. | 2 |
+| Softmax Collapse [Figure 1(a)](#fig-1) | Reviewed the two-class example, separated the differentiation steps, and chose which gradients to compare. | Implemented the losses and margin sweep, exported the data, and plotted the gradients. | 1.5 |
+| Softmax Cancellation [Figure 1(b)](#fig-1) | Examined how the gradient norm changed as the student logits approached the teacher logits, including at an exact match. | Implemented the soft-target losses and float64 reference, ran the sweep, and plotted the results. | 1.5 |
+| Centering experiment | Chose the extension and examined how conversion order affected gap retention and gradient accuracy. | Implemented and ran all 252 cases and checked the input, calculation, and total errors. | 1 |
+| Documentation, figures, and report | Reviewed the mathematical explanations and results. Compared figure layouts and chose to align the two panels of Figure 2 by logit gap. | Drafted the README, experiment notes, and report. Revised the figures and text based on feedback and formatted the PDF. | 3 |
+| Research poster | Chose Softmax Cancellation as background, made the centering experiment the focus, and refined the layout and error table. | Drafted the poster text, built the interactive HTML charts and table, and tested them against the CSV data. | 2 |
+| **Total** | | | **11** |
