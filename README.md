@@ -1,12 +1,16 @@
 # Numerical Stability of Softmax and Cross-Entropy
 
-[Interactive poster (HTML)](output/poster.html) · [Report (PDF)](output/pdf/report.pdf) · [Report (Markdown)](output/report.md) · [Reproduce the figures](#reproducing-the-report-figures)
+[Poster (PDF)](output/pdf/poster.pdf) · [Interactive poster](#viewing-the-poster) · [Report (PDF)](output/pdf/report.pdf) · [Report (Markdown)](output/report.md) · [Reproduce the figures](#reproducing-the-report-figures)
 
 The [experiment scripts](scripts/) generate [CSV data](data/) and [figures](figures/). The [experiment notes](notes/) explain the methods and link each result to its code and data.
 
 ## Viewing the poster
 
-Download [the poster](output/poster.html) and open it in a browser. The poster includes the data and fonts, so it works offline. Choose an offset with the **c** buttons, then click the graph or use **←** and **→** to compare input rounding and gradient calculation errors at different logit gaps. Press **F** for full screen and **R** to reset.
+View the [poster PDF](output/pdf/poster.pdf) on GitHub to see the default experiment settings.
+
+For the interactive version, open [`poster.html`](output/poster.html) on GitHub, click **Download raw file**, then open the downloaded file in your browser. The data and fonts are included, so it works offline.
+
+Choose an offset with the **c** buttons, then click the graph or use **←** and **→** to compare input rounding and gradient calculation errors at different logit gaps. Press **F** for full screen and **R** to reset.
 
 ## FP1
 
